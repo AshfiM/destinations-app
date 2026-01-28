@@ -3,22 +3,28 @@ package app;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
-@Entity(name = "Destinations")
+import java.util.ArrayList;
+
+@Entity(name = "destinations")
 public class DestinationEntity {
 
     @Id
-    private int Id;
+    private Long Id;
     @Column
     private String name;
 
+    @OneToMany(mappedBy = "destination")
+    private ArrayList<ReviewEntity> reviews;
+
     public DestinationEntity (){}
 
-    public int getId() {
+    public Long getId() {
         return Id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         Id = id;
     }
 
