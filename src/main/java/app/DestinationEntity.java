@@ -1,22 +1,21 @@
 package app;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @Entity(name = "destinations")
 public class DestinationEntity {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long Id;
     @Column
     private String name;
 
     @OneToMany(mappedBy = "destination")
-    private ArrayList<ReviewEntity> reviews;
+    private List<ReviewEntity> reviews;
 
     public DestinationEntity (){}
 

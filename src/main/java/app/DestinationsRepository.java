@@ -4,6 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 
 public interface
-Repository extends JpaRepository<DestinationEntity, Long> {
+
+DestinationsRepository extends JpaRepository<DestinationEntity, Long> {
 
 }
