@@ -14,6 +14,9 @@ public class ReviewService {
         this.destinationsRepository = destinationsRepository;
     }
 
+    public List<ReviewEntity> getReviews() {
+        return repository.findAll();
+    }
     public ReviewEntity insertReview(ReviewDTO review){
         ReviewEntity reviewEntity = new ReviewEntity();
         DestinationEntity destination = destinationsRepository.findById(review.getDest_id())
@@ -25,5 +28,20 @@ public class ReviewService {
 
     public List<ReviewEntity> getAllReviews(Long dest_id) {
         return repository.findByDestination_Id(dest_id);
+    }
+
+    public ReviewEntity updateReview(Long id, ReviewDTO reviewDTO) {
+        ReviewEntity review = repository.findById(id).orElseThrow(
+                () -> new ResourceNotFoundException("Invalid Id")
+        );
+        review.setReview(reviewDTO.getReview());
+        return repository.save(review);
+    }
+
+    public void deleteReview(Long id) {
+        ReviewEntity review = repository.findById(id).orElseThrow(
+                ()-> new ResourceNotFoundException("Invalid Id")
+        );
+        repository.delete(review);
     }
 }

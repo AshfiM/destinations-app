@@ -14,6 +14,16 @@ public class ReviewController {
     public ReviewController (ReviewService service) {
         this.service = service;
     }
+
+    @GetMapping("/all")
+    public List<ReviewDTO> getAllReviews() {
+        return service.getReviews().stream().
+                map(review -> new ReviewDTO(
+                        review.getDestination().getId(),
+                        review.getId(),
+                        review.getReview()))
+                .toList();
+    }
     @PostMapping(value = "/insert",
     consumes = "application/json",
     produces = "application/json")
@@ -27,8 +37,8 @@ public class ReviewController {
         return ResponseEntity.ok(reviewIn);
     }
 
-    @PostMapping("/get/{dest_id}")
-    public ResponseEntity<List<ReviewDTO>> getAllReviews(@PathVariable Long dest_id) {
+    @GetMapping("/get/{dest_id}")
+    public ResponseEntity<List<ReviewDTO>> getAllReviewsById(@PathVariable Long dest_id) {
         List<ReviewEntity> reviews = service.getAllReviews(dest_id);
         List<ReviewDTO> reviewDTOS = new ArrayList<>();
         for (ReviewEntity review: reviews) {
@@ -40,4 +50,22 @@ public class ReviewController {
         }
         return ResponseEntity.ok(reviewDTOS);
     }
+
+    @PutMapping(value = "/{id}",
+    consumes = "application/json",
+    produces = "application/json")
+    public ResponseEntity<ReviewDTO> updateReview(@PathVariable Long id, @RequestBody ReviewDTO review) {
+        ReviewEntity updateReview = service.updateReview(id, review);
+        ReviewDTO reviewDTO = new ReviewDTO(updateReview.getDestination().getId(),
+                updateReview.getId(), updateReview.getReview());
+        return ResponseEntity.ok(reviewDTO);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ReviewDTO> deleteReview(@PathVariable Long id) {
+        service.deleteReview(id);
+        return ResponseEntity.noContent().build();
+    }
 }
+
+

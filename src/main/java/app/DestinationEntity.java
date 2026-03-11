@@ -14,7 +14,7 @@ public class DestinationEntity {
     @Column
     private String name;
 
-    @OneToMany(mappedBy = "destination")
+    @OneToMany(mappedBy = "destination", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ReviewEntity> reviews;
 
     public DestinationEntity (){}

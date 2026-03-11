@@ -5,6 +5,14 @@ public class ReviewDTO {
     private Long id;
     private String review;
 
+    public ReviewDTO( ){
+
+    }
+    public ReviewDTO (Long dest_id, Long id, String review) {
+        this.id = id;
+        this.review = review;
+        this.dest_id = dest_id;
+    }
     public Long getDest_id() {
         return dest_id;
     }

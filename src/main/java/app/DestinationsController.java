@@ -30,5 +30,34 @@ public class DestinationsController {
         destinationEntity.setName(destination.getName());
         return ResponseEntity.ok(service.insertDestination(destinationEntity));
     }
+    @GetMapping("/{id}")
+    public ResponseEntity<DestinationDTO> getDestinationById(@PathVariable Long id) {
+        Optional<DestinationEntity> destination = service.getDestinationById(id);
+        if (destination.isPresent()) {
+            DestinationDTO destinationDTO = new DestinationDTO();
+            destinationDTO.setId(id);
+            destinationDTO.setName(destination.get().getName());
+            return ResponseEntity.ok(destinationDTO);
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @PutMapping(value = "/{id}",
+            consumes = "application/json",
+            produces = "application/json")
+    public ResponseEntity<DestinationDTO> updateDestination(@PathVariable Long id,
+                                                            @RequestBody DestinationDTO dest) {
+        DestinationEntity destination = service.updateDestination(id, dest);
+        DestinationDTO destinationDTO = new DestinationDTO();
+        destinationDTO.setName(destination.getName());
+        destinationDTO.setId(id);
+        return ResponseEntity.ok(destinationDTO);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<DestinationDTO> deleteDestinations(@PathVariable Long id) {
+        service.deleteDestination(id);
+        return ResponseEntity.noContent().build();
+    }
 
 }
